@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "bfd6a0e6ed7e8f540f081f2dbde481e03fd71cd856144b3903b0e1a99cb1a990",
+      "target_digest": "72964fad491962c6f45db22f960146d0f878a3a9f07068c34d19adfddba2e10a",
       "source": {
-        "revision": "7374d621190c70815885eaa4886af445e0b1da55",
+        "revision": "334337535acbb44a37488242f2daa966aa98d4b3",
         "path": "README.md",
-        "sha256": "228071563d62248f4a1e2c609beb37da0d0cdffb4eb08b9cd6205f1140c996fb",
+        "sha256": "cd4becc5148d58aa94a867fd1cafb0c830a6a1e1e1c1fbe581b20b8a4520684f",
         "authors": [
           "Jean-Christophe Aval",
           "Karimatou Djenabou",
