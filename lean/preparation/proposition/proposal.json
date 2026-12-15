@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite poset $R$ and an integer $k\\ge 1$, define the weak principal specialization of order $k$ by\n\n$$W_k(R;q)=\\sum_f q^{\\sum_{r\\in R} f(r)},$$\n\nwhere the sum ranges over all maps $f\\colon R\\to\\{0,\\ldots,k-1\\}$ such that for all $a,b\\in R$, $a\\le_R b$ implies $f(a)\\le f(b)$. This is the specialization of the all-weak $R$-partition enumerator $K_R$ obtained by setting $x_i=q^{i-1}$ for $1\\le i\\le k$ and $x_i=0$ for $i>k$.",
+      "id": "weak-specialization",
+      "lean_fragment": "private noncomputable def weakPrincipalSpecializationCoefficient\n    (α : Type) [PartialOrder α] [Fintype α] (k weight : ℕ) : ℕ :=\n  Nat.card {f : α → Fin k //\n    (∀ a b : α, a ≤ b → (f a).val ≤ (f b).val) ∧\n    Finset.sum Finset.univ (fun a : α => (f a).val) = weight}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 1$ and every pair of tree posets $P$ and $Q$ with exactly $n$ elements each",
+      "id": "common-positive-size",
+      "lean_fragment": "  ∀ (n : ℕ), 1 ≤ n →\n    ∀ (P Q : Type) [PartialOrder P] [PartialOrder Q] [Fintype P] [Fintype Q],\n      Fintype.card P = n →\n      Fintype.card Q = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tree poset is a finite poset whose Hasse diagram is a tree after edge directions are forgotten.",
+      "id": "undirected-hasse-diagram",
+      "lean_fragment": "private def treePosetHasseGraph (α : Type) [PartialOrder α] : SimpleGraph α where\n  Adj a b := CovBy a b ∨ CovBy b a\n  symm := by\n    constructor\n    intro a b hab\n    exact Or.symm hab\n  loopless := by\n    constructor\n    intro a haa\n    have cover : CovBy a a := haa.elim id id\n    exact (lt_irrefl a) cover.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every pair of tree posets $P$ and $Q$",
+      "id": "both-posets-are-trees",
+      "lean_fragment": "      (treePosetHasseGraph P).IsTree →\n      (treePosetHasseGraph Q).IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$W_n(P;q)=W_n(Q;q)$ as polynomials",
+      "id": "equality-of-specializations",
+      "lean_fragment": "      (∀ weight : ℕ,\n        weakPrincipalSpecializationCoefficient P n weight =\n          weakPrincipalSpecializationCoefficient Q n weight) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "imply that $P$ and $Q$ are isomorphic as posets?",
+      "id": "order-isomorphism",
+      "lean_fragment": "Nonempty (P ≃o Q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-334337535acbb44a37488242f2daa966aa98d4b3",
+  "reading": {
+    "en": {
+      "contribution": "For two tree posets of the same positive size, take the all-weak principal specialization at order equal to that size. The target asks whether equality of the resulting polynomials forces an order isomorphism.",
+      "credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara raised this all-weak variant in their computational discussion of principal specialization. They cite Takahiro Hasebe and Shuhei Tsujie for the earlier question about the full strict enumerator.",
+      "motivation": "Principal specialization turns a poset partition enumerator into a polynomial in one variable. Its coefficients count weakly order-preserving assignments by their total weight. The question asks how much information about a tree poset survives this specialization.",
+      "statement": "For a finite poset $R$ and an integer $k\\ge 1$, define the weak principal specialization of order $k$ by\n\n$$W_k(R;q)=\\sum_f q^{\\sum_{r\\in R} f(r)},$$\n\nwhere the sum ranges over all maps $f\\colon R\\to\\{0,\\ldots,k-1\\}$ such that for all $a,b\\in R$, $a\\le_R b$ implies $f(a)\\le f(b)$. This is the specialization of the all-weak $R$-partition enumerator $K_R$ obtained by setting $x_i=q^{i-1}$ for $1\\le i\\le k$ and $x_i=0$ for $i>k$.\n\nFor every integer $n\\ge 1$ and every pair of tree posets $P$ and $Q$ with exactly $n$ elements each, does $W_n(P;q)=W_n(Q;q)$ as polynomials imply that $P$ and $Q$ are isomorphic as posets?",
+      "title": "Does weak principal specialization of order equal to the poset size distinguish tree posets?"
+    },
+    "zh": {
+      "contribution": "对两个元素个数相同且非空的树形偏序，分别取阶数等于该元素个数的全弱主特化。目标命题询问，所得多项式相等是否蕴含这两个偏序同构。",
+      "credit": "Jean-Christophe Aval、Karimatou Djenabou 和 Peter R. W. McNamara 在讨论主特化的计算结果时提出了这一全弱变体。他们指出，关于完整严格枚举函数的早期问题出自 Takahiro Hasebe 和 Shuhei Tsujie。",
+      "motivation": "主特化将偏序分拆枚举函数化为单变量多项式。每个系数按总权重统计弱保序映射的个数。这个问题关注主特化之后保留了多少树形偏序的信息。",
+      "statement": "对有限偏序 $R$ 和整数 $k\\ge 1$，定义 $k$ 阶全弱主特化\n\n$$W_k(R;q)=\\sum_f q^{\\sum_{r\\in R} f(r)},$$\n\n其中求和遍历所有映射 $f\\colon R\\to\\{0,\\ldots,k-1\\}$，满足对任意 $a,b\\in R$，$a\\le_R b$ 蕴含 $f(a)\\le f(b)$。这正是将全弱 $R$-分拆枚举函数 $K_R$ 中的变量在 $1\\le i\\le k$ 时取为 $x_i=q^{i-1}$，在 $i>k$ 时取为 $x_i=0$ 所得的多项式。\n\n对任意整数 $n\\ge 1$ 以及任意两个各有恰好 $n$ 个元素的树形偏序 $P$ 和 $Q$，若多项式 $W_n(P;q)=W_n(Q;q)$，是否必有 $P$ 与 $Q$ 偏序同构？",
+      "title": "阶数等于元素个数的全弱主特化能区分树形偏序吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-222832-B371-WeakPrincipalSpecializationAtSizeDistinguishesTreePosets",
+  "review_scope": {
+    "boundary_cases": "A singleton has a one-vertex Hasse tree, and its order-one specialization is the constant polynomial one. Size zero is excluded. At order equal to size, weights greater than the size times one less than the size have zero coefficients on both sides.",
+    "correspondence": {
+      "conclusion": "There exists a bijection between the posets that preserves and reflects the order.",
+      "correspondence": "The target uses finite partial orders and undirected cover adjacency. It expresses polynomial equality as equality of the natural cardinalities of the assignment sets at every natural weight. It expresses existence of a poset isomorphism as Nonempty (P ≃o Q).",
+      "definitions": "A tree poset has an undirected Hasse diagram that is connected and acyclic. For k ≥ 1, W_k(R;q) sums one monomial per weakly order-preserving map to {0, …, k − 1}, with exponent the sum of the map values.",
+      "hypotheses": "The two finite partial orders have the same positive cardinality n. Each has a tree as its undirected Hasse diagram. Their all-weak principal specializations of order n agree as polynomials.",
+      "reviewer": "site-review-XwAetFh1zh2YWtPggpclSm1mrgRGfgOZzkkKVFiruX4",
+      "scope": "The proposition asks whether the all-weak specialization at the common size distinguishes all tree posets of that size. It is registered as an open question from the 2023 paper.",
+      "source_statement": "For every n ≥ 1 and any two tree posets P and Q with exactly n elements each, W_n(P;q) = W_n(Q;q) in ℤ[q] implies that P and Q are order-isomorphic. This is the all-weak variant of Conjecture 5.2 in Aval, Djenabou, and McNamara, Section 5.3, journal pages 612–613."
+    },
+    "dependencies": "The source uses the cover relation and the all-weak partition enumerator from Section 2, and the coefficient interpretation of principal specialization from Section 5.3. The Lean target imports Mathlib and uses its finite cardinalities, finite sums, simple graph tree predicate, and order isomorphism type.",
+    "domains": "The size is a positive integer, both posets are finite, the labels are the natural numbers below the specialization order, and the coefficient indices are all natural numbers. A finite poset on a type in any universe can be represented on a finite initial segment by transporting its order.",
+    "nonvacuity": "A chain of any positive size has a Hasse tree, and the constant zero assignment to either poset contributes to the constant term. Two copies of a chain satisfy the full equality hypothesis.",
+    "preparer": "site-publication-334337535acbb44a37488242f2daa966aa98d4b3",
+    "reviewer": "site-review-XwAetFh1zh2YWtPggpclSm1mrgRGfgOZzkkKVFiruX4",
+    "source_sha256": "cd4becc5148d58aa94a867fd1cafb0c830a6a1e1e1c1fbe581b20b8a4520684f",
+    "target_digest": "72964fad491962c6f45db22f960146d0f878a3a9f07068c34d19adfddba2e10a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Aval",
+      "Karimatou Djenabou",
+      "Peter R. W. McNamara"
+    ],
+    "locator": "Closing paragraph of Section Five subsection Three on journal pages 612 and 613. The all-weak version of Conjecture Five dot Two.",
+    "path": "README.md",
+    "prior_credit": "Aval, Djenabou, and McNamara singled out the weak version in their computational discussion. They credit Takahiro Hasebe and Shuhei Tsujie with the earlier question about the full strict enumerator.",
+    "revision": "334337535acbb44a37488242f2daa966aa98d4b3",
+    "sha256": "cd4becc5148d58aa94a867fd1cafb0c830a6a1e1e1c1fbe581b20b8a4520684f"
+  },
+  "source_digest": "cd4becc5148d58aa94a867fd1cafb0c830a6a1e1e1c1fbe581b20b8a4520684f",
+  "sources": {
+    "README.md": {
+      "sha256": "cd4becc5148d58aa94a867fd1cafb0c830a6a1e1e1c1fbe581b20b8a4520684f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def treePosetHasseGraph (α : Type) [PartialOrder α] : SimpleGraph α where\n  Adj a b := CovBy a b ∨ CovBy b a\n  symm := by\n    constructor\n    intro a b hab\n    exact Or.symm hab\n  loopless := by\n    constructor\n    intro a haa\n    have cover : CovBy a a := haa.elim id id\n    exact (lt_irrefl a) cover.1\n\nprivate noncomputable def weakPrincipalSpecializationCoefficient\n    (α : Type) [PartialOrder α] [Fintype α] (k weight : ℕ) : ℕ :=\n  Nat.card {f : α → Fin k //\n    (∀ a b : α, a ≤ b → (f a).val ≤ (f b).val) ∧\n    Finset.sum Finset.univ (fun a : α => (f a).val) = weight}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n →\n    ∀ (P Q : Type) [PartialOrder P] [PartialOrder Q] [Fintype P] [Fintype Q],\n      Fintype.card P = n →\n      Fintype.card Q = n →\n      (treePosetHasseGraph P).IsTree →\n      (treePosetHasseGraph Q).IsTree →\n      (∀ weight : ℕ,\n        weakPrincipalSpecializationCoefficient P n weight =\n          weakPrincipalSpecializationCoefficient Q n weight) →\n      Nonempty (P ≃o Q)\n",
+    "state": "preparing",
+    "target_digest": "72964fad491962c6f45db22f960146d0f878a3a9f07068c34d19adfddba2e10a"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admitted order is one. Its only allowed label is zero, and all maps using that sole label have total weight zero. The target uses the coefficient helper at the positive common size.",
+      "clause": "weak-specialization",
+      "conclusion": "Each admissible map contributes one to the coefficient indexed by its weight. The finite subtype counted by Nat.card and filtered by the finite sum in line 19 therefore gives that polynomial coefficient.",
+      "definitions": "Section 2, paper.txt lines 278–281, 320–325 and 332–341, defines all-weak partitions and their monomials. Section 5.3, lines 1031–1042, substitutes x_i = q^(i−1) for i ≤ k and zero for i > k. A map using an index above k contributes zero. Relabeling each surviving value i as i − 1 preserves weak order and makes its contribution to the exponent i − 1.",
+      "dependencies": "The coefficient is finite because both the input type and label type are finite. Finset.univ enumerates each input exactly once. Section 2 allows weak inequalities on every comparable pair for natural labelings.",
+      "hypotheses": "The function domain is the whole poset. Values of Fin k range from zero through k − 1, and the implication in line 18 compares their natural values for every ordered pair of comparable elements. Using ≤ in the domain includes reflexive pairs, whose required inequalities hold automatically.",
+      "nonvacuity": "At any positive order the constant zero map exists. A zero total weight forces each nonnegative label to be zero, giving exactly one such map.",
+      "quantifiers": "For each finite partial order and positive specialization order, count maps at every natural weight. Target.lean lines 15–19 define the coefficient at an arbitrary order and weight.",
+      "scope_and_credit": "Aval, Djenabou, and McNamara give the weak enumerator and the zero-based coefficient interpretation used in the target. The all-weak condition admits equal labels on covers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one is admitted, and both posets then have the unique singleton order. Size zero lies outside the positive-size statement.",
+      "clause": "common-positive-size",
+      "conclusion": "The implication is asserted for any pair at any fixed positive size, with that size used as the specialization order in lines 28–30.",
+      "definitions": "Fintype.card is the cardinality of each underlying finite type. The two cardinality equalities use the same n.",
+      "dependencies": "Any finite poset is transported along a bijection to Fin n. The transported order preserves covers, weak labelings and weights, and an isomorphism on the transported pair transfers back by composition. The use of Type therefore covers all finite posets up to isomorphism.",
+      "hypotheses": "Paper.txt lines 1054–1055 specify posets with n elements. The all-weak replacement at lines 1085–1086 retains that size restriction. The English and Chinese README statements both explicitly require positive size and exact cardinalities.",
+      "nonvacuity": "For each positive size a chain of that size gives a finite tree poset satisfying the cardinality and tree premises.",
+      "quantifiers": "Target.lean lines 22–25 quantify over every natural n ≥ 1 and every pair of types carrying partial orders and finite enumerations.",
+      "scope_and_credit": "In Conjecture 5.2 the size is exact for each member of the pair. The neighboring chromatic Conjecture 5.1 uses an at-most size bound for graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a three-element chain the least and greatest elements are comparable but form no cover. The resulting graph is a two-edge path. A singleton has one vertex and no loop.",
+      "clause": "undirected-hasse-diagram",
+      "conclusion": "The helper gives the undirected simple graph underlying the Hasse diagram on the original elements.",
+      "definitions": "Paper.txt lines 287–288 define a cover by a strict inequality with no intermediate element. Line 135 gives the tree condition on the Hasse diagram. Target.lean uses CovBy in either direction, so each edge joins the two elements of one cover.",
+      "dependencies": "The helper uses Mathlib's CovBy and SimpleGraph. The two constructor lines in the graph fields introduce the corresponding relation-property structures. The adjacency formula is the cover disjunction on line 4.",
+      "hypotheses": "The partial order supplies the cover relation. In the symmetry proof Or.symm exchanges the cover directions. A loop would give CovBy a a, whose strict component contradicts irreflexivity.",
+      "nonvacuity": "For every chain of size at least two, consecutive elements produce edges in the graph.",
+      "quantifiers": "The helper in Target.lean lines 3–13 defines adjacency for every pair of elements of the given partial order.",
+      "scope_and_credit": "The paper defines tree posets by their Hasse diagrams. The order remains part of each poset even though the graph used for the tree hypothesis forgets the edge directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton is a connected and acyclic graph. An antichain with at least two elements fails connectedness, and the four-element diamond fails acyclicity.",
+      "clause": "both-posets-are-trees",
+      "conclusion": "The equality hypothesis is used under both tree assumptions, so the target ranges over the same class of pairs as the paper.",
+      "definitions": "Target.lean lines 26–27 apply SimpleGraph.IsTree to the two cover graphs. This is the connected and acyclic undirected graph condition described by the source.",
+      "dependencies": "The undirected Hasse helper uses covers in either direction. The theorem hypotheses add connectedness and acyclicity through IsTree.",
+      "hypotheses": "Paper.txt line 135 states the Hasse-tree definition, and lines 1054–1055 impose it on the class that the specialization distinguishes.",
+      "nonvacuity": "The Hasse diagram of a finite nonempty chain is a path, including a one-vertex path for size one.",
+      "quantifiers": "For each pair of finite partial orders at the common size, the implication separately requires a tree for the Hasse graph of each poset.",
+      "scope_and_credit": "The cited variant covers all tree posets. Its graph condition places no requirement on a root or uniform edge orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each label is at most n − 1, so weights above n(n − 1) have zero counts. For n = 1 the sole term is the constant term. The universal equality therefore expresses full polynomial equality even at weights outside the support.",
+      "clause": "equality-of-specializations",
+      "conclusion": "Equality of all these counts is equivalent to equality in ℤ[q] by uniqueness of polynomial coefficients and the inclusion of natural counts into the integers.",
+      "definitions": "By paper.txt lines 1031–1042, each coefficient of the principal specialization counts assignments with the corresponding sum of labels. The weak variant uses exactly the maps counted in lines 15–19 of Target.lean.",
+      "dependencies": "The equivalence uses the monomial sum in README.md and the explicit counting interpretation in Section 5.3. The weights are bounded because there are n labels and each is less than n.",
+      "hypotheses": "Both partial orders already have size n and satisfy the tree condition. The displayed Lean equality compares their counts as natural numbers.",
+      "nonvacuity": "On a two-element chain at order two, the three weak assignments have weights zero, one, and two, giving 1 + q + q². Two copies have matching coefficients.",
+      "quantifiers": "Target.lean lines 28–30 compare the coefficients for all natural weights and set the order parameter to n on both sides.",
+      "scope_and_credit": "Conjecture 5.2 uses order n and the weak replacement preserves that order. Section 5.3 treats order n − 1 in Conjecture 5.3 and discusses other orders separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two singleton posets have an order isomorphism. At size three the poset with one minimum and two maxima and its dual have isomorphic undirected Hasse trees but are nonisomorphic as posets, so the choice of conclusion matters.",
+      "clause": "order-isomorphism",
+      "conclusion": "The word “distinguishes” in Conjecture 5.2 means that equality of the chosen invariant forces the two posets to be isomorphic. An undirected graph isomorphism alone would discard the poset relations that this conclusion preserves.",
+      "definitions": "An order isomorphism is a bijection that preserves and reflects the partial order. The paper uses poset isomorphism when comparing underlying posets in Section 2, lines 302–305.",
+      "dependencies": "Mathlib's order isomorphism type expresses preservation and reflection of order. Nonempty states existence without asking for a chosen isomorphism.",
+      "hypotheses": "All partition inequalities are weak on both sides. There is no additional choice of edge labels that an isomorphism would have to preserve.",
+      "nonvacuity": "For two copies of a finite chain all premises hold and the order isomorphism between the copies exists. In general any order isomorphism preserves the polynomial by bijectively transporting admissible maps without changing weights.",
+      "quantifiers": "For every pair satisfying all the premises, Target.lean line 31 requires an inhabitant of the order-isomorphism type inside Nonempty.",
+      "scope_and_credit": "Aval, Djenabou, and McNamara pose the weak principal specialization variant in Section 5.3. The earlier full-enumerator question is credited to Hasebe and Tsujie in the introduction, lines 135–140, and reference [12]. The computational observation in Section 5.3 is evidence for the open question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8286d098c938b2b6e59cea5fd971a9195f65abe89adb293b6e150663575151a1",
+  "repository": "lean4human/L4H-20261214-222832-B371-WeakPrincipalSpecializationAtSizeDistinguishesTreePosets",
+  "reviewer_operation": "site-review-XwAetFh1zh2YWtPggpclSm1mrgRGfgOZzkkKVFiruX4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen paper is Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara, Quasisymmetric functions distinguishing trees, Algebraic Combinatorics 6(3), 595–614 (2023), DOI 10.5802/alco.273. Its lines 1054–1055 state Conjecture 5.2 at order equal to the number of elements on journal page 612 (PDF page 19 with the cover). Section 5.3 then gives the all-weak replacement on journal page 613 (PDF page 20 with the cover), lines 1085–1086. The frozen extraction reads “Our computations are consistent\nwith Conjectures 5.2 and 5.3 remaining true when K P is replaced by KP .” Section 2, lines 338–341, defines the weak and strict notations, which resolves the overbar lost in text extraction. Applying the replacement to Conjecture 5.2 supplies the complete question. Conjecture 5.3 at lines 1058–1059 addresses order one less than the size. The surrounding discussion asks which orders suffice in general, and Section 5.4, lines 1099–1104, asks about chromatic quasisymmetric orientation multisets. The English statement in README.md lines 5–19 and the Chinese statement in lines 33–39 agree on every stated parameter and the conclusion. The proposal clauses cover the weighted map definition, common positive size, both tree hypotheses, invariant equality, and the isomorphism conclusion. The paper reports computational evidence for this variant. The source review checks the registered proposition by static comparison. The frozen registration context identifies permanent ID B371 and the exact question in the repository URL and in both blob URLs pinned to source revision 334337535acbb44a37488242f2daa966aa98d4b3. This establishes the record identity for the existing entry reviewed here. The independently computed SHA-256 of the frozen target is 72964fad491962c6f45db22f960146d0f878a3a9f07068c34d19adfddba2e10a, matching revision 3 and the repaired candidate in the prior review. Removing the two constructor lines from the graph proofs in memory reproduces the earlier target digest bfd6a0e6ed7e8f540f081f2dbde481e03fd71cd856144b3903b0e1a99cb1a990. The frozen paper extraction has SHA-256 0ae3aa1711ff4c18c7e1f24b4d013d8527bf7870e64dedf238e6101a02dee5b8, matching the paper text identified in the prior review.",
+  "source_digest": "cd4becc5148d58aa94a867fd1cafb0c830a6a1e1e1c1fbe581b20b8a4520684f",
+  "target_id": "proposition"
+}

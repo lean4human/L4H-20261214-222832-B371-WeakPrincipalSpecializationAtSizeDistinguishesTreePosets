@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "72964fad491962c6f45db22f960146d0f878a3a9f07068c34d19adfddba2e10a",
-      "source": {
-        "revision": "334337535acbb44a37488242f2daa966aa98d4b3",
-        "path": "README.md",
-        "sha256": "cd4becc5148d58aa94a867fd1cafb0c830a6a1e1e1c1fbe581b20b8a4520684f",
-        "authors": [
-          "Jean-Christophe Aval",
-          "Karimatou Djenabou",
-          "Peter R. W. McNamara"
-        ],
-        "locator": "Closing paragraph of Section Five subsection Three on journal pages 612 and 613. The all-weak version of Conjecture Five dot Two.",
-        "prior_credit": "Aval, Djenabou, and McNamara singled out the weak version in their computational discussion. They credit Takahiro Hasebe and Shuhei Tsujie with the earlier question about the full strict enumerator."
-      },
       "reading": {
         "en": {
           "statement": "For a finite poset $R$ and an integer $k\\ge 1$, define the weak principal specialization of order $k$ by\n\n$$W_k(R;q)=\\sum_f q^{\\sum_{r\\in R} f(r)},$$\n\nwhere the sum ranges over all maps $f\\colon R\\to\\{0,\\ldots,k-1\\}$ such that for all $a,b\\in R$, $a\\le_R b$ implies $f(a)\\le f(b)$. This is the specialization of the all-weak $R$-partition enumerator $K_R$ obtained by setting $x_i=q^{i-1}$ for $1\\le i\\le k$ and $x_i=0$ for $i>k$.\n\nFor every integer $n\\ge 1$ and every pair of tree posets $P$ and $Q$ with exactly $n$ elements each, does $W_n(P;q)=W_n(Q;q)$ as polynomials imply that $P$ and $Q$ are isomorphic as posets?",
@@ -37,7 +23,45 @@
           "title": "阶数等于元素个数的全弱主特化能区分树形偏序吗？",
           "value": "这一猜想考察当可用取值的个数等于偏序元素个数时，有界弱保序映射的总权重分布能否确定树形偏序的同构类型。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A singleton has a one-vertex Hasse tree, and its order-one specialization is the constant polynomial one. Size zero is excluded. At order equal to size, weights greater than the size times one less than the size have zero coefficients on both sides.",
+        "correspondence": {
+          "conclusion": "There exists a bijection between the posets that preserves and reflects the order.",
+          "correspondence": "The target uses finite partial orders and undirected cover adjacency. It expresses polynomial equality as equality of the natural cardinalities of the assignment sets at every natural weight. It expresses existence of a poset isomorphism as Nonempty (P ≃o Q).",
+          "definitions": "A tree poset has an undirected Hasse diagram that is connected and acyclic. For k ≥ 1, W_k(R;q) sums one monomial per weakly order-preserving map to {0, …, k − 1}, with exponent the sum of the map values.",
+          "hypotheses": "The two finite partial orders have the same positive cardinality n. Each has a tree as its undirected Hasse diagram. Their all-weak principal specializations of order n agree as polynomials.",
+          "reviewer": "site-review-XwAetFh1zh2YWtPggpclSm1mrgRGfgOZzkkKVFiruX4",
+          "scope": "The proposition asks whether the all-weak specialization at the common size distinguishes all tree posets of that size. It is registered as an open question from the 2023 paper.",
+          "source_statement": "For every n ≥ 1 and any two tree posets P and Q with exactly n elements each, W_n(P;q) = W_n(Q;q) in ℤ[q] implies that P and Q are order-isomorphic. This is the all-weak variant of Conjecture 5.2 in Aval, Djenabou, and McNamara, Section 5.3, journal pages 612–613."
+        },
+        "dependencies": "The source uses the cover relation and the all-weak partition enumerator from Section 2, and the coefficient interpretation of principal specialization from Section 5.3. The Lean target imports Mathlib and uses its finite cardinalities, finite sums, simple graph tree predicate, and order isomorphism type.",
+        "domains": "The size is a positive integer, both posets are finite, the labels are the natural numbers below the specialization order, and the coefficient indices are all natural numbers. A finite poset on a type in any universe can be represented on a finite initial segment by transporting its order.",
+        "evidence": {
+          "audit_sha256": "f4f9780acba19830787a0441168d7ef7062e50363d2b2f3fd7f0bafdea6a19d9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8286d098c938b2b6e59cea5fd971a9195f65abe89adb293b6e150663575151a1"
+        },
+        "nonvacuity": "A chain of any positive size has a Hasse tree, and the constant zero assignment to either poset contributes to the constant term. Two copies of a chain satisfy the full equality hypothesis.",
+        "preparer": "site-publication-334337535acbb44a37488242f2daa966aa98d4b3",
+        "reviewer": "site-review-XwAetFh1zh2YWtPggpclSm1mrgRGfgOZzkkKVFiruX4",
+        "source_sha256": "cd4becc5148d58aa94a867fd1cafb0c830a6a1e1e1c1fbe581b20b8a4520684f",
+        "target_digest": "72964fad491962c6f45db22f960146d0f878a3a9f07068c34d19adfddba2e10a"
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Closing paragraph of Section Five subsection Three on journal pages 612 and 613. The all-weak version of Conjecture Five dot Two.",
+        "path": "README.md",
+        "prior_credit": "Aval, Djenabou, and McNamara singled out the weak version in their computational discussion. They credit Takahiro Hasebe and Shuhei Tsujie with the earlier question about the full strict enumerator.",
+        "revision": "334337535acbb44a37488242f2daa966aa98d4b3",
+        "sha256": "cd4becc5148d58aa94a867fd1cafb0c830a6a1e1e1c1fbe581b20b8a4520684f"
+      },
+      "state": "ready",
+      "target_digest": "72964fad491962c6f45db22f960146d0f878a3a9f07068c34d19adfddba2e10a"
     }
   }
 }
