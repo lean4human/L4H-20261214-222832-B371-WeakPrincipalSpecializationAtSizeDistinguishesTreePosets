@@ -3,9 +3,11 @@ import Mathlib
 private def treePosetHasseGraph (α : Type) [PartialOrder α] : SimpleGraph α where
   Adj a b := CovBy a b ∨ CovBy b a
   symm := by
+    constructor
     intro a b hab
     exact Or.symm hab
   loopless := by
+    constructor
     intro a haa
     have cover : CovBy a a := haa.elim id id
     exact (lt_irrefl a) cover.1
